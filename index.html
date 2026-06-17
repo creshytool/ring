@@ -1,0 +1,433 @@
+<style>
+.size-tool *{box-sizing:border-box;}
+.size-tool{
+  max-width:520px;
+  width:100%;
+  margin:0 auto;
+  padding:22px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#fff;
+}
+.size-tool h2{
+  margin:0 0 16px;
+  font-size:21px;
+  color:#111;
+  line-height:1.3;
+}
+.size-tool h3{
+  margin:0 0 10px;
+  font-size:16px;
+  color:#111;
+  padding-bottom:6px;
+  border-bottom:2px solid #111;
+}
+.size-tool .sc-section{
+  margin-bottom:20px;
+  padding:14px;
+  background:#fafafa;
+  border:1px solid #eee;
+  border-radius:8px;
+}
+.size-tool label{
+  display:block;
+  margin-top:12px;
+  margin-bottom:4px;
+  font-weight:bold;
+  font-size:13px;
+  color:#222;
+}
+.size-tool .sc-hint{
+  font-weight:normal;
+  font-size:11px;
+  color:#777;
+}
+.size-tool .sc-unit-tag{
+  font-weight:normal;
+  color:#666;
+}
+.size-tool input,
+.size-tool select{
+  width:100%;
+  padding:10px;
+  font-size:16px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  background:#fff;
+  color:#111;
+}
+.size-tool input:focus,
+.size-tool select:focus{
+  outline:2px solid #111;
+  outline-offset:1px;
+  border-color:#111;
+}
+.size-tool input.sc-invalid{
+  border-color:#d32f2f;
+  background:#fff6f6;
+}
+.size-tool .sc-error-text{
+  color:#d32f2f;
+  font-size:12px;
+  margin-top:4px;
+  display:none;
+}
+.size-tool .sc-error-text.show{display:block;}
+.size-tool .sc-unit-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.size-tool .sc-unit-row label{margin:0;font-size:13px;}
+.size-tool .sc-unit-row select{width:auto;min-width:170px;}
+.size-tool .sc-buttons{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.size-tool .sc-btn{
+  flex:1 1 120px;
+  padding:13px 10px;
+  font-size:15px;
+  font-weight:bold;
+  border-radius:6px;
+  cursor:pointer;
+  border:none;
+  min-height:46px;
+  transition:background .15s ease;
+}
+.size-tool .sc-btn-calc{background:#111;color:#fff;}
+.size-tool .sc-btn-calc:hover{background:#333;}
+.size-tool .sc-btn-reset{background:#fff;color:#111;border:2px solid #111;}
+.size-tool .sc-btn-reset:hover{background:#f2f2f2;}
+.size-tool .sc-btn-copy{background:#15803d;color:#fff;display:none;}
+.size-tool .sc-btn-copy:hover{background:#116630;}
+.size-tool .result-box{
+  margin-top:20px;
+  padding:16px;
+  background:#f7f7f7;
+  border-left:4px solid #111;
+  border-radius:6px;
+  display:none;
+  font-size:14px;
+  line-height:1.7;
+  color:#222;
+}
+.size-tool .result-box h4{margin:0 0 6px;font-size:14px;color:#111;}
+.size-tool .sc-result-section{margin-bottom:14px;}
+.size-tool .sc-result-section:last-child{margin-bottom:0;}
+.size-tool .sc-note{font-size:11px;color:#777;margin-top:10px;}
+@media (max-width:480px){
+  .size-tool{padding:16px;border-radius:8px;}
+  .size-tool h2{font-size:18px;}
+  .size-tool .sc-btn{flex:1 1 100%;}
+}
+</style>
+
+<div class="size-tool">
+  <h2>Shoe &amp; Hand Size Calculator</h2>
+
+  <div class="sc-unit-row">
+    <label>Measurement Unit:</label>
+    <select class="sc-unit" aria-label="Measurement unit">
+      <option value="cm" selected>Centimeters (cm)</option>
+      <option value="in">Inches (in)</option>
+    </select>
+  </div>
+
+  <div class="sc-section">
+    <h3>Shoe Size</h3>
+
+    <label>Foot Length <span class="sc-unit-tag">(<span class="sc-unit-tag-text">cm</span>)</span> *</label>
+    <input type="number" class="sc-foot-length" step="0.1" min="0" placeholder="e.g. 26" aria-label="Foot length">
+    <span class="sc-error-text" data-err="foot-length">Please enter a valid foot length.</span>
+
+    <label>Foot Width <span class="sc-unit-tag">(<span class="sc-unit-tag-text">cm</span>)</span> <span class="sc-hint">— optional, gives a width-fit suggestion</span></label>
+    <input type="number" class="sc-foot-width" step="0.1" min="0" placeholder="e.g. 10" aria-label="Foot width (optional)">
+
+    <label>Category</label>
+    <select class="sc-gender" aria-label="Shoe category">
+      <option value="male">Men</option>
+      <option value="female">Women</option>
+    </select>
+  </div>
+
+  <div class="sc-section">
+    <h3>Hand &amp; Glove Size</h3>
+
+    <label>Hand Length <span class="sc-unit-tag">(<span class="sc-unit-tag-text">cm</span>)</span> <span class="sc-hint">— wrist crease to fingertip</span> *</label>
+    <input type="number" class="sc-hand-length" step="0.1" min="0" placeholder="e.g. 19" aria-label="Hand length">
+    <span class="sc-error-text" data-err="hand-length">Please enter a valid hand length.</span>
+
+    <label>Hand Width <span class="sc-unit-tag">(<span class="sc-unit-tag-text">cm</span>)</span> <span class="sc-hint">— across palm, excluding thumb</span> *</label>
+    <input type="number" class="sc-hand-width" step="0.1" min="0" placeholder="e.g. 8.5" aria-label="Hand width">
+    <span class="sc-error-text" data-err="hand-width">Please enter a valid hand width.</span>
+
+    <label>Hand Circumference <span class="sc-unit-tag">(<span class="sc-unit-tag-text">cm</span>)</span> <span class="sc-hint">— optional, around palm, improves glove accuracy</span></label>
+    <input type="number" class="sc-hand-circ" step="0.1" min="0" placeholder="e.g. 20" aria-label="Hand circumference (optional)">
+  </div>
+
+  <div class="sc-section">
+    <h3>Ring Size (Bonus)</h3>
+    <label>Finger Circumference (mm) <span class="sc-hint">— optional, wrap a strip of paper around the base of the finger and measure that length</span></label>
+    <input type="number" class="sc-ring-circ" step="0.1" min="0" placeholder="e.g. 54" aria-label="Finger circumference in millimeters (optional)">
+  </div>
+
+  <div class="sc-buttons">
+    <button type="button" class="sc-btn sc-btn-calc">Calculate Sizes</button>
+    <button type="button" class="sc-btn sc-btn-reset">Reset</button>
+    <button type="button" class="sc-btn sc-btn-copy">Copy Results</button>
+  </div>
+
+  <div class="result-box" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  function initAll(){
+    var boxes = document.querySelectorAll('.size-tool:not([data-sc-init])');
+    boxes.forEach(function(box){
+      box.setAttribute('data-sc-init', '1');
+      bindCalculator(box);
+    });
+  }
+
+  function bindCalculator(box){
+    var unitSel    = box.querySelector('.sc-unit');
+    var footLength = box.querySelector('.sc-foot-length');
+    var footWidth  = box.querySelector('.sc-foot-width');
+    var genderSel  = box.querySelector('.sc-gender');
+    var handLength = box.querySelector('.sc-hand-length');
+    var handWidth  = box.querySelector('.sc-hand-width');
+    var handCirc   = box.querySelector('.sc-hand-circ');
+    var ringCirc   = box.querySelector('.sc-ring-circ');
+    var calcBtn    = box.querySelector('.sc-btn-calc');
+    var resetBtn   = box.querySelector('.sc-btn-reset');
+    var copyBtn    = box.querySelector('.sc-btn-copy');
+    var resultBox  = box.querySelector('.result-box');
+
+    var convertibleInputs = [footLength, footWidth, handLength, handWidth, handCirc];
+    var allInputs = convertibleInputs.concat([ringCirc]);
+
+    var prevUnit = unitSel.value;
+
+    function toCM(val){
+      if (isNaN(val)) return val;
+      return unitSel.value === 'in' ? val * 2.54 : val;
+    }
+
+    function round5(n){ return Math.round(n * 2) / 2; }
+
+    function setFieldError(input, errKey, isError){
+      input.classList.toggle('sc-invalid', isError);
+      var err = box.querySelector('.sc-error-text[data-err="' + errKey + '"]');
+      if (err) err.classList.toggle('show', isError);
+    }
+
+    function clearAllErrors(){
+      box.querySelectorAll('.sc-invalid').forEach(function(el){ el.classList.remove('sc-invalid'); });
+      box.querySelectorAll('.sc-error-text').forEach(function(el){ el.classList.remove('show'); });
+    }
+
+    function updateUnitUI(){
+      var isIn = unitSel.value === 'in';
+      box.querySelectorAll('.sc-unit-tag-text').forEach(function(el){ el.textContent = isIn ? 'in' : 'cm'; });
+      footLength.placeholder = isIn ? 'e.g. 10.2' : 'e.g. 26';
+      footWidth.placeholder  = isIn ? 'e.g. 3.9'  : 'e.g. 10';
+      handLength.placeholder = isIn ? 'e.g. 7.5'  : 'e.g. 19';
+      handWidth.placeholder  = isIn ? 'e.g. 3.3'  : 'e.g. 8.5';
+      handCirc.placeholder   = isIn ? 'e.g. 7.9'  : 'e.g. 20';
+    }
+
+    unitSel.addEventListener('change', function(){
+      var factor = 1;
+      if (prevUnit === 'cm' && unitSel.value === 'in') factor = 1 / 2.54;
+      else if (prevUnit === 'in' && unitSel.value === 'cm') factor = 2.54;
+      if (factor !== 1){
+        convertibleInputs.forEach(function(inp){
+          if (inp.value !== ''){
+            var v = parseFloat(inp.value);
+            if (!isNaN(v)) inp.value = (v * factor).toFixed(1);
+          }
+        });
+      }
+      prevUnit = unitSel.value;
+      updateUnitUI();
+    });
+
+    function calculate(){
+      clearAllErrors();
+      var valid = true;
+
+      var footLenVal = parseFloat(footLength.value);
+      var handLenVal = parseFloat(handLength.value);
+      var handWidVal = parseFloat(handWidth.value);
+
+      if (isNaN(footLenVal) || footLenVal <= 0){ setFieldError(footLength, 'foot-length', true); valid = false; }
+      if (isNaN(handLenVal) || handLenVal <= 0){ setFieldError(handLength, 'hand-length', true); valid = false; }
+      if (isNaN(handWidVal) || handWidVal <= 0){ setFieldError(handWidth, 'hand-width', true); valid = false; }
+
+      if (!valid){
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = '<strong>Please fix the highlighted fields above before calculating.</strong>';
+        copyBtn.style.display = 'none';
+        return;
+      }
+
+      var footCm    = toCM(footLenVal);
+      var handLenCm = toCM(handLenVal);
+      var handWidCm = toCM(handWidVal);
+      var footWidCm = footWidth.value !== '' ? toCM(parseFloat(footWidth.value)) : null;
+      var handCircCm = handCirc.value !== '' ? toCM(parseFloat(handCirc.value)) : null;
+      var ringMm = ringCirc.value !== '' ? parseFloat(ringCirc.value) : null;
+
+      var rangeWarning = '';
+      if (footCm < 15 || footCm > 35) rangeWarning += 'Foot length looks unusual, please double check. ';
+      if (handLenCm < 10 || handLenCm > 25) rangeWarning += 'Hand length looks unusual, please double check. ';
+
+      /* ---- Shoe size ---- */
+      var footIn = footCm / 2.54;
+      var baseUS = (3 * footIn) - 22;
+      var gender = genderSel.value;
+      var usSize = round5(gender === 'female' ? baseUS + 1.5 : baseUS);
+      var ukSize = round5(gender === 'female' ? usSize - 2 : usSize - 1);
+      var euSize = round5(footCm * 1.5 + 2);
+      var jpSize = round5(footCm + 1);
+
+      var widthFit = null;
+      if (footWidCm){
+        var ratio = footWidCm / footCm;
+        if (ratio < 0.36) widthFit = 'Narrow';
+        else if (ratio < 0.42) widthFit = 'Medium (Standard)';
+        else if (ratio < 0.46) widthFit = 'Wide';
+        else widthFit = 'Extra Wide';
+      }
+
+      /* ---- Hand / glove size ---- */
+      var circCm = handCircCm ? handCircCm : (handWidCm * 2);
+      var circIn = circCm / 2.54;
+      var handLabel;
+      if (circIn < 6.5) handLabel = 'XS';
+      else if (circIn < 7.5) handLabel = 'S';
+      else if (circIn < 8.5) handLabel = 'M';
+      else if (circIn < 9.5) handLabel = 'L';
+      else if (circIn < 10.5) handLabel = 'XL';
+      else handLabel = 'XXL';
+
+      /* ---- Ring size (optional) ---- */
+      var ringHtml = '';
+      var usRing = null, euRing = null;
+      if (ringMm && ringMm > 0){
+        usRing = round5(3 + (ringMm - 44.2) / 2.55);
+        euRing = Math.round(ringMm);
+        ringHtml =
+          '<div class="sc-result-section">' +
+            '<h4>Ring Size (Estimated)</h4>' +
+            'US / Canada: <strong>' + usRing + '</strong> &nbsp; EU (circumference): <strong>' + euRing + ' mm</strong>' +
+          '</div>';
+      }
+
+      var widthHtml = widthFit ? ('Width Fit: <strong>' + widthFit + '</strong><br>') : '';
+
+      var html =
+        '<div class="sc-result-section">' +
+          '<h4>Shoe Size (Approx.)</h4>' +
+          'US: <strong>' + usSize + '</strong> &nbsp; UK: <strong>' + ukSize + '</strong> &nbsp; EU: <strong>' + euSize + '</strong> &nbsp; JP: <strong>' + jpSize + '</strong><br>' +
+          widthHtml +
+        '</div>' +
+        '<div class="sc-result-section">' +
+          '<h4>Hand &amp; Glove Size</h4>' +
+          'Hand Size Category: <strong>' + handLabel + '</strong><br>' +
+          'Recommended Glove Size: <strong>' + handLabel + '</strong> (≈ ' + circCm.toFixed(1) + ' cm / ' + circIn.toFixed(1) + ' in circumference' + (handCircCm ? '' : ', estimated') + ')' +
+        '</div>' +
+        ringHtml +
+        (rangeWarning ? '<div class="sc-note">' + rangeWarning + '</div>' : '') +
+        '<div class="sc-note">All sizes are approximate estimates, actual fit can vary by brand. When in doubt between two sizes, choose the larger one.</div>';
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = html;
+      copyBtn.style.display = 'inline-block';
+      copyBtn.setAttribute(
+        'data-text',
+        buildCopyText(usSize, ukSize, euSize, jpSize, widthFit, handLabel, circCm, circIn, handCircCm, usRing, euRing)
+      );
+    }
+
+    function buildCopyText(us, uk, eu, jp, widthFit, handLabel, circCm, circIn, isCircMeasured, usRing, euRing){
+      var t = 'SHOE SIZE (Approx.)\n';
+      t += 'US: ' + us + ' | UK: ' + uk + ' | EU: ' + eu + ' | JP: ' + jp + '\n';
+      if (widthFit) t += 'Width Fit: ' + widthFit + '\n';
+      t += '\nHAND & GLOVE SIZE\n';
+      t += 'Category: ' + handLabel + ' (approx ' + circCm.toFixed(1) + ' cm / ' + circIn.toFixed(1) + ' in circumference' + (isCircMeasured ? '' : ', estimated') + ')\n';
+      if (usRing !== null){
+        t += '\nRING SIZE\nUS/Canada: ' + usRing + ' | EU: ' + euRing + ' mm\n';
+      }
+      t += '\n(Estimates only, actual fit may vary by brand.)';
+      return t;
+    }
+
+    function reset(){
+      allInputs.forEach(function(inp){ inp.value = ''; });
+      unitSel.value = 'cm';
+      prevUnit = 'cm';
+      genderSel.value = 'male';
+      clearAllErrors();
+      updateUnitUI();
+      resultBox.style.display = 'none';
+      resultBox.innerHTML = '';
+      copyBtn.style.display = 'none';
+    }
+
+    function flashCopyBtn(){
+      var original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied!';
+      setTimeout(function(){ copyBtn.textContent = original; }, 1500);
+    }
+
+    function fallbackCopy(text){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); flashCopyBtn(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyResults(){
+      var text = copyBtn.getAttribute('data-text') || '';
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(flashCopyBtn).catch(function(){ fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    calcBtn.addEventListener('click', calculate);
+    resetBtn.addEventListener('click', reset);
+    copyBtn.addEventListener('click', copyResults);
+
+    allInputs.forEach(function(inp){
+      inp.addEventListener('keypress', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); calculate(); }
+      });
+    });
+
+    updateUnitUI();
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
+  }
+})();
+</script>
